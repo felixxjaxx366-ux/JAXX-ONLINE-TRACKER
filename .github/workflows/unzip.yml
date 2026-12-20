@@ -25,6 +25,7 @@ jobs:
           else
             SRC=/tmp/projeto
           fi
+          rm -rf "$SRC/.github"
           cp -a "$SRC"/. .
           rm "$ZIP"
           ls -la
