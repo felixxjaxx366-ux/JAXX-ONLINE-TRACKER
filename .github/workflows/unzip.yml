@@ -1,0 +1,38 @@
+name: Extrair ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+
+      - name: Extrair o ZIP
+        run: |
+          ZIP=$(ls *.zip | head -n 1)
+          echo "ZIP encontrado: $ZIP"
+          mkdir /tmp/projeto
+          unzip -q "$ZIP" -d /tmp/projeto
+          N=$(ls -A /tmp/projeto | wc -l)
+          if [ "$N" -eq 1 ] && [ -d "/tmp/projeto/$(ls -A /tmp/projeto)" ]; then
+            SRC="/tmp/projeto/$(ls -A /tmp/projeto)"
+          else
+            SRC=/tmp/projeto
+          fi
+          cp -a "$SRC"/. .
+          rm "$ZIP"
+          ls -la
+
+      - name: Guardar no repositorio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Extrair projeto do ZIP"
+          git push
