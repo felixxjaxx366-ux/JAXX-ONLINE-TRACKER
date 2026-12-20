@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JAXX ONLINE TRACKER</string>
+    <string name="notification_listener_label">JAXX Registo de Atividade Autorizado</string>
+    <string name="notification_channel_name">Alertas de Atividade Observada</string>
+    <string name="notification_channel_desc">Notifica apenas quando um evento de atividade legitimamente observado é registado.</string>
+</resources>

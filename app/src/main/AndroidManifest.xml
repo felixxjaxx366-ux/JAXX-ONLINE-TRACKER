@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      PRIVACIDADE E SEGURANÇA:
+      Esta aplicação NÃO declara a permissão INTERNET.
+      Todos os contactos, eventos, estatísticas e preferências permanecem
+      estritamente na base de dados local Room do dispositivo.
+    -->
+
+    <!-- Solicitada apenas quando o utilizador escolhe importar contactos -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- Solicitada apenas no Android 13+ (API 33+) para notificações locais -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".JaxxApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JaxxOnlineTracker">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.JaxxOnlineTracker">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Serviço opcional autorizado explicitamente pelo utilizador nas definições do Android.
+          Regista apenas o carimbo temporal de notificações públicas de pacotes autorizados
+          que correspondam a um contacto monitorizado. NÃO lê nem guarda o texto privado
+          de mensagens, não recolhe palavras-passe e não contorna a privacidade do WhatsApp.
+        -->
+        <service
+            android:name=".service.JaxxNotificationListenerService"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>
