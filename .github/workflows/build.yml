@@ -30,4 +30,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: JAXX-debug-apk
-          path: app/build/outputs/a
+          path: app/build/outputs/apk/debug/*.apk
